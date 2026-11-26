@@ -1,6 +1,6 @@
 {
   "name": "windy-plugin-floten-port2port",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "icon": "⚓",
   "title": "Port to port",
   "description": "Sea route between two ports along official shipping lanes: distance, waypoints, ETA for your speed, and download to GPX, RTZ for ECDIS, Furuno, JRC or KML. Distances from Eurostat SeaRoute. Data by floten.app",
@@ -10,6 +10,7 @@
   "mobileUI": "fullscreen",
   "routerPath": "/floten-port2port",
   "private": false,
-  "built": 1795682291056,
-  "builtReadable": "2026-11-26T08:38:11.056Z"
+  "built": 1795706573564,
+  "builtReadable": "2026-11-26T15:22:53.564Z",
+  "screenshot": "screenshot.jpg"
 }

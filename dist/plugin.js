@@ -1,6 +1,6 @@
 const __pluginConfig =  {
   "name": "windy-plugin-floten-port2port",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "icon": "⚓",
   "title": "Port to port",
   "description": "Sea route between two ports along official shipping lanes: distance, waypoints, ETA for your speed, and download to GPX, RTZ for ECDIS, Furuno, JRC or KML. Distances from Eurostat SeaRoute. Data by floten.app",
@@ -10,8 +10,9 @@ const __pluginConfig =  {
   "mobileUI": "fullscreen",
   "routerPath": "/floten-port2port",
   "private": false,
-  "built": 1795682290986,
-  "builtReadable": "2026-11-26T08:38:10.986Z"
+  "built": 1795706573456,
+  "builtReadable": "2026-11-26T15:22:53.456Z",
+  "screenshot": "screenshot.jpg"
 };
 
 // transformCode: import bcast from '@windy/broadcast';

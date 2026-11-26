@@ -1,6 +1,6 @@
 {
   "name": "windy-plugin-floten-port2port",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Windy plugin: sea route between two ports along official shipping lanes, with distance, ETA and downloads for GPX, RTZ (ECDIS), Furuno, JRC, CSV and KML",
   "type": "module",
   "main": "dist/plugin.min.js",
@@ -22,7 +22,7 @@
     "ecdis"
   ],
   "scripts": {
-    "build": "rm -rf dist && mkdir -p dist && SERVE=false rollup -c && cp package.json dist/",
+    "build": "rm -rf dist && mkdir -p dist && SERVE=false rollup -c && cp package.json dist/ && cp src/screenshot.jpg dist/",
     "start": "rollup -w -c",
     "test": "node --test test/exporters.test.mjs"
   },
