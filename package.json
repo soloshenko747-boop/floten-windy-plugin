@@ -1,0 +1,47 @@
+{
+  "name": "windy-plugin-floten-port2port",
+  "version": "0.6.1",
+  "description": "Windy plugin: sea route between two ports along official shipping lanes, with distance, ETA and downloads for GPX, RTZ (ECDIS), Furuno, JRC, CSV and KML",
+  "type": "module",
+  "main": "dist/plugin.min.js",
+  "license": "MIT",
+  "author": "floten.app",
+  "homepage": "https://floten.app/port-to-port-distance",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soloshenko747-boop/floten-windy-plugin.git"
+  },
+  "keywords": [
+    "windy",
+    "windy-plugin",
+    "maritime",
+    "port-to-port",
+    "sea-route",
+    "distance",
+    "rtz",
+    "ecdis"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && mkdir -p dist && SERVE=false rollup -c && cp package.json dist/",
+    "start": "rollup -w -c",
+    "test": "node --test test/exporters.test.mjs"
+  },
+  "dependencies": {
+    "@windycom/plugin-devtools": "^3.0.5"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^25.0.8",
+    "@rollup/plugin-node-resolve": "^15.3.1",
+    "@rollup/plugin-terser": "^0.4.4",
+    "less": "^4.9.1",
+    "rollup": "^4.68.8",
+    "rollup-plugin-cleanup": "^3.2.1",
+    "rollup-plugin-serve": "^1.1.1",
+    "rollup-plugin-svelte": "^7.2.3",
+    "rollup-plugin-swc3": "^0.11.2",
+    "svelte": "^4.2.20",
+    "svelte-preprocess": "^5.1.4",
+    "svelte-preprocess-less": "^0.4.0",
+    "typescript": "^5.9.3"
+  }
+}

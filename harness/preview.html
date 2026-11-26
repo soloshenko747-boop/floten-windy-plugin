@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>p2p plugin harness</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #1b1b1b; color: #e8e8e8; font: 13px/1.4 system-ui, sans-serif; }
+  #host { width: 340px; padding: 10px; }
+</style>
+</head>
+<body>
+<div id="host"></div>
+<script>
+  // Минимальные заглушки того, что бандл берёт у Windy при импорте и при отрисовке.
+  const chain = () => {
+    const o = { addTo() { return o; }, remove() {}, pad() { return o; }, setStyle() { return o; } };
+    return o;
+  };
+  window.L = {
+    canvas: () => chain(),
+    layerGroup: () => chain(),
+    polyline: (pts) => { window.__poly = pts; return chain(); },
+    circleMarker: () => chain(),
+    latLngBounds: (pts) => { window.__bounds = pts; return chain(); },
+  };
+  window.W = {
+    broadcast: { on() {}, off() {}, emit() {}, fire() {} },
+    map: { map: { fitBounds() {}, on() {}, off() {} } },
+  };
+
+  // Ответы сервиса подменяем, чтобы проверять только панель и расчёт ETA.
+  const ROUTE = {
+    distance_nm: 369.74,
+    num_waypoints: 3,
+    waypoints: [[51.95, 4.12], [52.4, 3.9], [53.55, 9.97]],
+    route: {
+      from: { name: 'Rotterdam', country: 'Netherlands', lat: 51.95, lon: 4.12 },
+      to: { name: 'Hamburg', country: 'Germany', lat: 53.55, lon: 9.97 },
+    },
+  };
+  const realFetch = window.fetch.bind(window);
+  window.__realFetch = realFetch;
+  const useReal = location.search.includes('real');
+  window.fetch = (url, opts) => {
+    if (useReal) return realFetch(url, opts);
+    const u = String(url);
+    if (u.includes('/ports/route')) {
+      const body = window.__route || ROUTE;
+      return Promise.resolve(new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } }));
+    }
+    if (u.includes('/ports/search')) {
+      return Promise.resolve(new Response(JSON.stringify({ results: [] }), { status: 200, headers: { 'content-type': 'application/json' } }));
+    }
+    if (u.includes('/ports/eta')) {
+      window.__etaCalled = (window.__etaCalled || 0) + 1;
+      return Promise.resolve(new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } }));
+    }
+    return realFetch(url, opts);
+  };
+</script>
+<script type="module">
+  import plugin from '/dist/plugin.min.js';
+  const host = document.getElementById('host');
+  const app = new plugin({ target: host });
+  window.__app = app;
+  window.__ready = true;
+</script>
+</body>
+</html>
